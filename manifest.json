@@ -1,0 +1,26 @@
+{
+  "name": "The Calm Joints Companion",
+  "short_name": "Calm Joints",
+  "description": "Local-first Rheumatoid Arthritis daily tracker, joint map, delayed trigger detector, and rheumatologist visit summary by Salah Eddine.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAF9",
+  "theme_color": "#1F4E5F",
+  "categories": ["health", "lifestyle", "medical"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
