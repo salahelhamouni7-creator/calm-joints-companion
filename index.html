@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F4E5F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Calm Joints" />
+  <title>The Calm Joints Companion — by Salah Eddine</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="mob-header">
+    <div>
+      <h1>Calm Joints Companion</h1>
+      <small>Local-First RA Tracker • Salah Eddine</small>
+    </div>
+    <button class="icon-btn" id="mob-settings-btn" aria-label="Settings">⚙️</button>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div style="font-size:26px;">🌿</div>
+        <div><h1>Calm Joints</h1><small>by Salah Eddine</small></div>
+      </div>
+      <nav class="side-nav">
+        <button class="side-btn active" data-tab="today">📋 Today Check-In</button>
+        <button class="side-btn" data-tab="joints">🦴 Joint Map</button>
+        <button class="side-btn" data-tab="insights">📈 Insights & Triggers</button>
+        <button class="side-btn" data-tab="protocol">🧪 Protocol & Labs</button>
+        <button class="side-btn" data-tab="relief">🫁 Relief & Doctor Visit</button>
+      </nav>
+      <div class="side-foot">
+        <button class="side-btn" id="desk-settings-btn">⚙️ Settings & Backup</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="install-banner" class="install-banner">
+        <div>
+          <strong style="color:var(--teal);display:block;">Install Calm Joints as a Standalone App</strong>
+          <small id="install-sub" style="color:var(--muted);">Works 100% offline with zero browser bar.</small>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" id="install-action-btn">Install App</button>
+          <button class="btn btn-soft btn-sm" id="install-dismiss-btn">Later</button>
+        </div>
+      </div>
+
+      <section id="screen-today" class="screen active">
+        <div class="page-title">
+          <h2>Daily Check-In</h2>
+          <button class="btn btn-soft btn-sm" id="demo-btn">✨ Load 7-Day Demo</button>
+        </div>
+        <div class="card">
+          <div class="grid-2">
+            <div><label class="fld" for="log-date">Entry Date</label><input type="date" id="log-date" /></div>
+            <div><label class="fld" for="log-sleep">Sleep Hours <span class="val-badge" id="val-sleep">7.0 h</span></label><input type="range" id="log-sleep" min="2" max="12" step="0.5" value="7" /></div>
+          </div>
+          <label class="fld" for="log-pain">Joint Pain (0–10) <span class="val-badge" id="val-pain">3 / 10</span></label>
+          <input type="range" id="log-pain" min="0" max="10" step="1" value="3" />
+          <label class="fld" for="log-stiff">Morning Stiffness (0–180 min) <span class="val-badge" id="val-stiff">30 min</span></label>
+          <input type="range" id="log-stiff" min="0" max="180" step="5" value="30" />
+          <label class="fld" for="log-fatigue">Fatigue Level (0–10) <span class="val-badge" id="val-fatigue">4 / 10</span></label>
+          <input type="range" id="log-fatigue" min="0" max="10" step="1" value="4" />
+          <label class="fld">Possible Triggers Today</label>
+          <div id="trigger-chips" class="chips"></div>
+          <label class="fld" for="log-notes">Relief Notes</label>
+          <textarea id="log-notes" placeholder="Warm shower, turmeric tea, stretches..."></textarea>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn btn-primary" id="save-log-btn" style="flex:1;">💾 Save Daily Check-In</button>
+          </div>
+        </div>
+        <div class="card"><h3>Recent History</h3><div id="history-list"></div></div>
+      </section>
+
+      <section id="screen-joints" class="screen">
+        <div class="page-title">
+          <h2>Interactive Joint Map</h2>
+          <button class="btn btn-soft btn-sm" id="reset-joints-btn">Reset All Calm</button>
+        </div>
+        <div class="card">
+          <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Tap any joint for <strong id="joint-date-lbl"></strong> to cycle: Calm → Mild → Moderate → Active Flare.</p>
+          <div class="joint-wrap">
+            <div class="svg-box">
+              <svg viewBox="0 0 240 420" width="240" height="420" aria-label="Joint Map">
+                <g fill="#DCE6E4" stroke="#8FA9B0" stroke-width="2">
+                  <circle cx="120" cy="40" r="24"/>
+                  <rect x="92" y="72" width="56" height="122" rx="22"/>
+                  <rect x="64" y="78" width="22" height="114" rx="11"/>
+                  <rect x="154" y="78" width="22" height="114" rx="11"/>
+                  <rect x="94" y="196" width="23" height="170" rx="11"/>
+                  <rect x="123" y="196" width="23" height="170" rx="11"/>
+                </g>
+                <g id="svg-joints-layer"></g>
+              </svg>
+            </div>
+            <div id="joint-drawer"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-insights" class="screen">
+        <div class="page-title">
+          <h2>Insights & Trigger Engine</h2>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" id="range-7-btn">7 Days</button>
+            <button class="btn btn-soft btn-sm" id="range-30-btn">30 Days</button>
+          </div>
+        </div>
+        <div class="grid-4" id="kpi-grid" style="margin-bottom:14px;"></div>
+        <div class="card"><h3>Pain & Morning Stiffness Trend</h3><div id="trend-chart"></div></div>
+        <div class="card"><h3>24–48h Delayed Trigger Detector</h3><div id="trigger-ranking"></div></div>
+      </section>
+
+      <section id="screen-protocol" class="screen">
+        <div class="page-title"><h2>28-Day Protocol & Blood Labs</h2></div>
+        <div class="card">
+          <h3>Elimination & Reintroduction Scorecard (0–2)</h3>
+          <div class="tbl-wrap"><table><thead><tr><th>Food Group</th><th>24h</th><th>48h</th><th>72h</th><th>Verdict</th></tr></thead><tbody id="protocol-tbody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>Blood Lab History Tracker</h3>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div><label class="fld">Lab Date</label><input type="date" id="lab-date" /></div>
+            <div><label class="fld">CRP (mg/L)</label><input type="number" step="0.1" id="lab-crp" /></div>
+            <div><label class="fld">ESR (mm/hr)</label><input type="number" step="1" id="lab-esr" /></div>
+            <div><label class="fld">RF (IU/mL)</label><input type="number" step="1" id="lab-rf" /></div>
+            <div><label class="fld">Anti-CCP (U/mL)</label><input type="number" step="1" id="lab-ccp" /></div>
+            <div><label class="fld">Hemoglobin (g/dL)</label><input type="number" step="0.1" id="lab-hb" /></div>
+            <div><label class="fld">Vitamin D (ng/mL)</label><input type="number" step="1" id="lab-vitd" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" id="add-lab-btn" style="width:100%;">+ Save Lab Panel</button></div>
+          </div>
+          <div id="lab-delta-box" style="margin-bottom:10px;"></div>
+          <div class="tbl-wrap" id="lab-history-box"></div>
+        </div>
+      </section>
+
+      <section id="screen-relief" class="screen">
+        <div class="page-title"><h2>Relief & Doctor Visit</h2></div>
+        <div class="card">
+          <h3>Guided Breathing Timer</h3>
+          <div class="row" style="margin-bottom:10px;">
+            <button class="btn btn-primary btn-sm" id="mode-sigh">Physiological Sigh (3-1-6)</button>
+            <button class="btn btn-soft btn-sm" id="mode-478">4-7-8 Sleep</button>
+            <button class="btn btn-soft btn-sm" id="chime-toggle">🔔 Chime: ON</button>
+          </div>
+          <div class="breath-stage">
+            <div class="breath-orb" id="breath-orb"><strong id="breath-phase">Ready</strong><span id="breath-sec" style="font-size:24px;font-weight:800;">—</span></div>
+            <p style="margin:12px 0 0;font-weight:600;color:var(--teal);">Cycles: <span id="breath-cycles">0</span></p>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" id="breath-start" style="flex:1;">▶ Start</button>
+            <button class="btn btn-soft" id="breath-stop">⏹ Stop</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>1-Click Rheumatologist 15-Min Summary</h3>
+          <button class="btn btn-accent" id="print-summary-btn" style="width:100%;">🖨️ Open 1-Page Clinical Print / PDF</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="today"><span class="ico">📋</span>Today</button>
+    <button class="bnav-btn" data-tab="joints"><span class="ico">🦴</span>Joints</button>
+    <button class="bnav-btn" data-tab="insights"><span class="ico">📈</span>Insights</button>
+    <button class="bnav-btn" data-tab="protocol"><span class="ico">🧪</span>Labs</button>
+    <button class="bnav-btn" data-tab="relief"><span class="ico">🫁</span>Relief</button>
+  </nav>
+
+  <div class="modal-bg" id="settings-modal">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--teal);">Settings & Backup</h3>
+        <button class="btn btn-soft btn-sm" id="close-settings">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <button class="btn btn-primary" id="export-json-btn">⬇️ Export JSON Backup</button>
+        <button class="btn btn-soft" id="import-json-btn">⬆️ Import JSON Restore</button>
+        <input type="file" id="import-file-input" accept="application/json" style="display:none;" />
+        <button class="btn btn-soft" id="export-csv-btn">📊 Export CSV</button>
+        <button class="btn btn-danger" id="clear-all-btn">🗑️ Erase All Data</button>
+      </div>
+      <div style="background:var(--sage);padding:12px;border-radius:12px;font-size:12px;color:var(--muted);">
+        Educational personal-tracking app by Salah Eddine. Not medical advice, diagnosis, or treatment. Always consult your rheumatologist. All data is stored 100% locally on your device.
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="welcome-modal">
+    <div class="modal">
+      <h2 style="margin:0 0 8px;color:var(--teal);">The Calm Joints Companion</h2>
+      <div style="background:var(--sage);padding:12px;border-radius:12px;font-size:13px;color:var(--muted);margin:12px 0;">
+        Educational personal-tracking app by Salah Eddine. Not medical advice, diagnosis, or treatment. Always consult your rheumatologist. All data is stored 100%
